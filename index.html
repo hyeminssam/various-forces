@@ -578,6 +578,14 @@ $('#sendBtn').onclick = async () => {
     const r = await fetch(C.GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ act: 'check', sid: auth.sid, token: auth.token, title, forces, body }) });
     const j = await r.json();
+    if (!j.ok && j.err === 'ai') {
+      const WHY = { key: 'AI 연결 키 문제예요. 선생님께 "AI 키 확인"이라고 말씀드려 주세요.',
+        model: 'AI 설정 문제예요. 선생님께 "AI 모델 이름 확인"이라고 말씀드려 주세요.',
+        quota: 'AI 사용 한도에 걸렸어요. 선생님께 말씀드려 주세요.',
+        busy: 'AI가 잠깐 바빠요. 10초 뒤에 다시 눌러 주세요.',
+        empty: 'AI 답이 비어서 왔어요. 다시 한 번 눌러 보고, 계속되면 선생님께 말씀드려 주세요.' };
+      return setMsg(box, 'no', (WHY[j.why] || ERR.ai) + (j.why ? ' (오류: ' + j.why + ')' : ''));
+    }
     if (!j.ok) return setMsg(box, 'no', ERR[j.err] || '잠시 문제가 생겼어요. 다시 눌러 주세요.');
     if (!j.pass) return setMsg(box, 'no', '🤖 ' + j.msg + '  — 고쳐서 다시 올려 보세요!');
     setMsg(box, 'ok', '🎉 통과! 🤖 ' + j.msg);
