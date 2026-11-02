@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다양한 힘 탐구실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --bg:#F5F2EA; --paper:#FFFDF8; --ink:#1F2433; --soft:#5E6475; --line:#E3DDCF;
+  --brand:#16A6E0; --brand-d:#0B83B5;
+  --g:#7A5AF8; --g-bg:#EFEAFF;      /* 중력 */
+  --e:#F2711C; --e-bg:#FFEEDF;      /* 탄성력 */
+  --f:#1F9D63; --f-bg:#E2F6EC;      /* 마찰력 */
+  --b:#1E88E5; --b-bg:#E1F0FD;      /* 부력 */
+  --ok:#1F9D63; --no:#D9472B; --warn:#B7791F;
+  --r:18px; --shadow:0 2px 0 rgba(31,36,51,.06),0 10px 24px -14px rgba(31,36,51,.25);
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;line-height:1.6;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:34px 34px;background-position:-1px -1px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 40px}
+
+/* 머리 */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:12px;flex:1;min-width:240px}
+.logo .mark{width:52px;height:52px;border-radius:16px;background:var(--brand);display:grid;place-items:center;
+  color:#fff;font-family:'Jua';font-size:30px;box-shadow:0 4px 0 var(--brand-d);transform:rotate(-6deg)}
+.logo h1{margin:0;font-family:'Jua';font-weight:400;font-size:2rem;line-height:1.1}
+.logo small{display:block;color:var(--soft);font-size:.85rem}
+.me{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 8px 6px 16px;font-weight:700}
+.me .cls{color:var(--soft);font-weight:500}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:700;color:var(--soft)}
+.ghost:hover{border-color:var(--soft);color:var(--ink)}
+
+/* 공통 카드·버튼 */
+.card{background:var(--paper);border:2px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-size:1.1rem;font-weight:800;background:var(--brand);color:#fff;
+  box-shadow:0 4px 0 var(--brand-d);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sub{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.small{padding:8px 14px;font-size:.95rem;border-radius:11px}
+.btn.danger{background:var(--no);box-shadow:0 4px 0 #A8321C}
+.btn.okc{background:var(--ok);box-shadow:0 4px 0 #157049}
+label.f{display:block;font-weight:800;font-size:1.1rem;margin:16px 0 8px}
+input.t,textarea.t,select.t{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px 15px;font-size:1.25rem;background:#fff;outline:none}
+input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--brand)}
+textarea.t{min-height:140px;resize:vertical;line-height:1.55}
+.hint{color:var(--soft);font-size:.92rem;margin-top:6px}
+.msg{border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:600}
+.msg.ok{background:var(--f-bg);color:#14603D}
+.msg.no{background:#FDE8E3;color:#9B2D18}
+.msg.info{background:#EAF6FC;color:#0B5F84}
+
+/* 입장 */
+.join{max-width:560px;margin:30px auto}
+.join h2{font-family:'Jua';font-weight:400;font-size:1.8rem;margin:0 0 4px}
+.notice{background:#FFF6D6;border:2px dashed #E9C76B;border-radius:14px;padding:12px 14px;margin:14px 0;font-weight:700;color:#7A5A00}
+.nickrow{display:flex;gap:8px}
+.nickrow input{flex:1}
+.dice{border:2px solid var(--line);background:#fff;border-radius:14px;font-size:1.5rem;padding:0 16px}
+.pubbox{margin-top:18px;text-align:center}
+
+/* 탭 */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{border:2px solid var(--line);background:var(--paper);border-radius:14px 14px 4px 4px;padding:12px 20px;font-size:1.15rem;font-weight:800;color:var(--soft)}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab .badge{display:inline-block;margin-left:6px;background:var(--e);color:#fff;border-radius:999px;font-size:.8rem;padding:0 8px}
+
+/* 진행 */
+.progress{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.slot{width:64px;height:84px;border-radius:12px;border:3px dashed var(--line);display:grid;place-items:center;font-family:'Jua';font-size:1.8rem;color:var(--line);background:#fff}
+.slot.done{border:3px solid var(--ink);color:#fff;background:var(--ink);transform:rotate(-3deg)}
+.slot.done:nth-child(2n){transform:rotate(3deg)}
+.progress .txt{flex:1;min-width:220px;font-weight:700;font-size:1.1rem}
+.done-box{margin-top:16px;background:linear-gradient(135deg,#E2F6EC,#E1F0FD);border-radius:14px;padding:16px;font-weight:700}
+
+/* 업로드 레이아웃 */
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.forcepick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.forcepick{grid-template-columns:repeat(2,1fr)}}
+.fp{border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px 6px;text-align:center;font-weight:900;font-size:1.25rem;user-select:none;position:relative}
+.fp .ic{display:block;font-size:1.7rem;line-height:1.2}
+.fp.on[data-f="중력"]{border-color:var(--g);background:var(--g-bg);color:var(--g)}
+.fp.on[data-f="탄성력"]{border-color:var(--e);background:var(--e-bg);color:var(--e)}
+.fp.on[data-f="마찰력"]{border-color:var(--f);background:var(--f-bg);color:var(--f)}
+.fp.on[data-f="부력"]{border-color:var(--b);background:var(--b-bg);color:var(--b)}
+.fp.on::after{content:'✔';position:absolute;top:4px;right:9px;font-size:1rem}
+.count{float:right;font-weight:500;color:var(--soft);font-size:.9rem}
+.side h3{font-family:'Jua';font-weight:400;font-size:1.35rem;margin:0 0 10px}
+.defs{display:grid;gap:8px}
+.def{border-radius:12px;padding:10px 12px;font-size:.95rem}
+.def b{display:block;font-size:1.02rem}
+.ex{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem;background:#fff}
+.ex .tag{font-size:.8rem;font-weight:800;color:var(--soft)}
+
+/* 사례 카드 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pc{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.pc .band{display:flex;height:8px}
+.pc .band i{flex:1}
+.pc .in{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.pc h4{margin:0;font-size:1.25rem;font-weight:900;line-height:1.35;word-break:keep-all}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:2px 11px;font-size:.88rem;font-weight:800}
+.chip.중력{background:var(--g-bg);color:var(--g)} .chip.탄성력{background:var(--e-bg);color:var(--e)}
+.chip.마찰력{background:var(--f-bg);color:var(--f)} .chip.부력{background:var(--b-bg);color:var(--b)}
+.pc p{margin:0;font-size:1.02rem;white-space:pre-wrap;word-break:break-word}
+.pc .who{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--soft);font-size:.9rem;font-weight:700;border-top:1px dashed var(--line);padding-top:8px}
+.pc .mine{background:var(--ink);color:#fff;border-radius:6px;padding:0 7px;font-size:.78rem}
+.pc .ai{background:#F6F4EE;border-radius:10px;padding:8px 10px;font-size:.9rem;color:#454A59}
+.pc .ai::before{content:'🤖 ';}
+.pc.hid{opacity:.5}
+.bg-중력{background:var(--g)} .bg-탄성력{background:var(--e)} .bg-마찰력{background:var(--f)} .bg-부력{background:var(--b)}
+
+/* 담벼락 */
+.wallbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--line);border-radius:14px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:8px 14px;font-weight:800;font-size:1rem;color:var(--soft)}
+.seg button.on{background:var(--ink);color:#fff}
+.wallbar select{width:auto;padding:8px 12px;font-size:1rem}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchips button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 13px;font-weight:800;font-size:.95rem;color:var(--soft)}
+.fchips button.on{color:#fff;border-color:transparent}
+.fchips button.on[data-f="전체"]{background:var(--ink)}
+.fchips button.on[data-f="중력"]{background:var(--g)} .fchips button.on[data-f="탄성력"]{background:var(--e)}
+.fchips button.on[data-f="마찰력"]{background:var(--f)} .fchips button.on[data-f="부력"]{background:var(--b)}
+.fsec{margin-bottom:22px}
+.fsec .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-radius:16px;padding:12px 16px;margin-bottom:12px;color:#fff}
+.fsec .head h3{margin:0;font-family:'Jua';font-weight:400;font-size:1.6rem}
+.fsec .head span{font-size:.95rem;opacity:.95}
+.fsec .head b{margin-left:auto;background:rgba(255,255,255,.25);border-radius:999px;padding:0 12px}
+.empty{color:var(--soft);text-align:center;padding:30px 10px;border:2px dashed var(--line);border-radius:16px;background:rgba(255,255,255,.6)}
+.locked{text-align:center;padding:40px 20px}
+.locked .big{font-size:3rem}
+.locked h3{font-family:'Jua';font-weight:400;font-size:1.6rem;margin:6px 0}
+
+/* 교사 */
+.tgrid{display:grid;gap:16px}
+.trow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.switch{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;flex:1;min-width:260px}
+.switch .lab{flex:1;font-weight:800}
+.switch .lab small{display:block;font-weight:500;color:var(--soft);font-size:.85rem}
+.tog{width:62px;height:34px;border-radius:999px;background:#CFCAC0;border:0;position:relative;flex:none}
+.tog::after{content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s}
+.tog.on{background:var(--ok)} .tog.on::after{left:32px}
+table.tb{width:100%;border-collapse:collapse;font-size:1rem;background:#fff}
+.tb th,.tb td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
+.tb th{background:#F6F4EE;font-size:.9rem;color:var(--soft)}
+.tb .yes{color:var(--ok);font-weight:900} .tb .nope{color:var(--no);font-weight:900}
+.req{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#FFF6D6;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.req .w{flex:1;min-width:200px;font-weight:700}
+.tscroll{overflow-x:auto}
+.sum{display:flex;gap:10px;flex-wrap:wrap}
+.sum div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800}
+
+/* 모달 */
+.modal{position:fixed;inset:0;background:rgba(20,24,35,.5);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:460px;width:100%}
+.modal h3{margin:0 0 8px;font-family:'Jua';font-weight:400;font-size:1.5rem}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+
+/* 아래 */
+footer{max-width:1080px;margin:10px auto 0;padding:16px;color:#8A8F9C;font-size:.72rem;line-height:1.5;text-align:center}
+footer .tbtn{margin-top:8px}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">
+      <div class="mark">힘</div>
+      <div><h1>다양한 힘 탐구실</h1><small>Ⅴ. 힘의 작용 · 우리 주변에서 사용하는 다양한 힘</small></div>
+    </div>
+    <div class="me hidden" id="meChip"><span id="meNick"></span><span class="cls" id="meCls"></span>
+      <button class="ghost" id="nickReqBtn" title="닉네임 바꾸기 요청">✏️</button></div>
+    <button class="ghost" id="teacherBtn">🔒 교사</button>
+  </div>
+
+  <!-- 불러오는 중 -->
+  <div id="scLoading" class="card" style="text-align:center">불러오는 중…</div>
+
+  <!-- 입장 -->
+  <div id="scJoin" class="hidden">
+    <div class="card join">
+      <h2>탐구실 입장하기</h2>
+      <div class="hint" style="font-size:1rem">학번과 닉네임으로 입장해요.</div>
+      <label class="f" for="inSid">학번 (5자리)</label>
+      <input class="t" id="inSid" inputmode="numeric" maxlength="5" placeholder="예: 10601" autocomplete="off">
+      <label class="f" for="inNick">닉네임</label>
+      <div class="nickrow">
+        <input class="t" id="inNick" maxlength="12" placeholder="예: 노래하는 기린" autocomplete="off">
+        <button class="dice" id="diceBtn" title="랜덤 닉네임">🎲</button>
+      </div>
+      <div class="notice">⚠️ 닉네임에 실명을 쓰지 마세요!<br>한 번 입장하면 로그아웃하거나 닉네임을 마음대로 바꿀 수 없어요. 바꾸려면 선생님 허락이 필요해요.</div>
+      <button class="btn" id="joinBtn" style="width:100%">입장하기</button>
+      <div id="joinMsg"></div>
+    </div>
+    <div class="pubbox hidden" id="pubOpen">
+      <button class="btn sub" id="pubBtn">👀 로그인 없이 모든 반 사례 보기</button>
+    </div>
+  </div>
+
+  <!-- 다른 기기 승인 대기 -->
+  <div id="scWait" class="hidden">
+    <div class="card join" style="text-align:center">
+      <div style="font-size:3rem">⏳</div>
+      <h2>선생님 승인을 기다리는 중</h2>
+      <p>이 학번은 다른 기기에서 이미 입장했어요.<br>선생님께 <b>“다른 기기 입장 승인”</b>을 부탁드리세요.</p>
+      <button class="btn" id="waitCheck">승인됐는지 확인하기</button>
+      <div id="waitMsg"></div>
+    </div>
+  </div>
+
+  <!-- 학생 화면 -->
+  <div id="scMain" class="hidden">
+    <div class="tabs">
+      <button class="tab on" data-tab="up">① 사례 조사해서 올리기</button>
+      <button class="tab" data-tab="wall">② 친구 사례 담벼락 <span class="badge hidden" id="lockBadge">🔒</span></button>
+    </div>
+
+    <div id="tabUp">
+      <div class="card">
+        <div class="progress">
+          <div class="slot" id="s1">1</div><div class="slot" id="s2">2</div><div class="slot" id="s3">3</div>
+          <div class="txt" id="progTxt"></div>
+        </div>
+        <div class="done-box hidden" id="doneBox">
+          🎉 사례 <span id="needN">3</span>개를 모두 통과했어요! 이제 ② 담벼락에서 다른 반 친구들의 사례도 볼 수 있어요.<br>
+          📖 교과서 181쪽 <b>스스로 평가하기 1, 2번</b>을 풀어 보세요. 사례는 더 올려도 돼요(최대 10개).
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div id="upClosed" class="msg info hidden">지금은 사례 올리기가 닫혀 있어요. 선생님이 열어 주시면 올릴 수 있어요.</div>
+          <div id="upForm">
+            <label class="f" for="inTitle">① 기구·장치 이름 <span class="count" id="cTitle">0/30</span></label>
+            <input class="t" id="inTitle" maxlength="30" placeholder="예: 자전거 브레이크, 구명조끼, 미끄럼틀">
+            <label class="f">② 이용한 힘 <span class="count">하나 이상 골라요</span></label>
+            <div class="forcepick" id="forcePick">
+              <div class="fp" data-f="중력" role="button" tabindex="0"><span class="ic">🌍</span>중력</div>
+              <div class="fp" data-f="탄성력" role="button" tabindex="0"><span class="ic">🌀</span>탄성력</div>
+              <div class="fp" data-f="마찰력" role="button" tabindex="0"><span class="ic">🛑</span>마찰력</div>
+              <div class="fp" data-f="부력" role="button" tabindex="0"><span class="ic">🛟</span>부력</div>
+            </div>
+            <label class="f" for="inBody">③ 힘의 특징을 어떻게 이용하나요? <span class="count" id="cBody">0/300</span></label>
+            <textarea class="t" id="inBody" maxlength="300" placeholder="어떤 상황에서 → 어떤 힘이 어느 방향으로 작용해서 → 무엇을 할 수 있는지 써 보세요."></textarea>
+            <div class="hint">💡 같은 기구라도 여러 힘이 작용할 수 있어요. 이름만 쓰지 말고 <b>상황</b>을 함께 써요.</div>
+            <button class="btn" id="sendBtn" style="width:100%;margin-top:16px">🤖 AI 확인 받고 올리기</button>
+            <div id="sendMsg"></div>
+          </div>
+        </div>
+        <div class="card side">
+          <h3>힘의 특징 다시 보기</h3>
+          <div class="defs">
+            <div class="def" style="background:var(--g-bg)"><b style="color:var(--g)">🌍 중력</b>지구가 물체를 지구 중심 방향(아래)으로 잡아당기는 힘</div>
+            <div class="def" style="background:var(--e-bg)"><b style="color:var(--e)">🌀 탄성력</b>모양이 변한 물체가 원래 모양으로 되돌아가려는 힘</div>
+            <div class="def" style="background:var(--f-bg)"><b style="color:var(--f)">🛑 마찰력</b>접촉면에서 물체의 운동을 방해하는 힘 (크게 하거나 작게 해서 이용)</div>
+            <div class="def" style="background:var(--b-bg)"><b style="color:var(--b)">🛟 부력</b>물이나 공기 속 물체를 위로 밀어 올리는 힘</div>
+          </div>
+          <div class="ex">
+            <div class="tag">교과서 예시 (교과서에 나온 건 올릴 수 없어요)</div>
+            <b>새총 비행 장난감</b> · 탄성력, 중력, 마찰력<br>
+            탄성력을 이용해 하늘로 날리고, 중력 때문에 떨어질 때는 회전하면서 마찰력을 크게 해 천천히 내려온다.
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="font-family:Jua;font-weight:400;font-size:1.4rem;margin:0 0 12px">내가 올린 사례</h3>
+        <div id="myList" class="cards"></div>
+      </div>
+    </div>
+
+    <div id="tabWall" class="hidden"></div>
+  </div>
+
+  <!-- 로그인 없이 보기 -->
+  <div id="scPublic" class="hidden">
+    <div class="msg info" style="margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span style="flex:1">👀 로그인 없이 보는 중이에요. 글은 입장해야 올릴 수 있어요.</span>
+      <button class="btn small sub" id="pubBack">입장 화면으로</button>
+    </div>
+    <div id="pubWall"></div>
+  </div>
+
+  <!-- 교사 -->
+  <div id="scTeacher" class="hidden">
+    <div class="trow" style="margin-bottom:14px">
+      <h2 style="font-family:Jua;font-weight:400;font-size:1.8rem;margin:0;flex:1">교사 모드</h2>
+      <button class="btn small sub" id="tRefresh">🔄 새로고침</button>
+      <button class="btn small sub" id="tExit">학생 화면으로</button>
+      <button class="btn small danger" id="tLogout">교사 모드 끄기</button>
+    </div>
+    <div class="tgrid">
+      <div class="card">
+        <h3 style="margin:0 0 12px">활동 설정</h3>
+        <div class="trow">
+          <div class="switch"><div class="lab">사례 올리기<small>끄면 학생이 새 사례를 올릴 수 없어요</small></div><button class="tog" id="togUpload"></button></div>
+          <div class="switch"><div class="lab">로그인 없이 보기<small>켜면 입장하지 않고도 모든 반 담벼락을 볼 수 있어요 (글쓰기 불가)</small></div><button class="tog" id="togPublic"></button></div>
+          <div class="switch"><div class="lab">친구 사례가 열리는 개수<small>이 개수만큼 통과해야 담벼락이 열려요</small></div>
+            <select class="t" id="needSel" style="width:auto;font-size:1.1rem;padding:6px 10px"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+        </div>
+      </div>
+      <div class="card" id="reqCard">
+        <h3 style="margin:0 0 12px">승인 요청 <span id="reqN"></span></h3>
+        <div id="reqList"></div>
+      </div>
+      <div class="card">
+        <div class="trow" style="margin-bottom:10px">
+          <h3 style="margin:0;flex:1">학생별 진행 확인</h3>
+          <select class="t" id="tCls" style="width:auto;font-size:1rem;padding:6px 10px"></select>
+        </div>
+        <div class="sum" id="tSum" style="margin-bottom:10px"></div>
+        <div class="tscroll"><table class="tb"><thead><tr><th>학번</th><th>닉네임</th><th>통과한 사례</th><th>완료</th><th>최근 접속</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px">올라온 사례 관리 <span class="hint">(숨기면 담벼락에서 안 보여요)</span></h3>
+        <div id="tPosts"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>이 가상실험(프로그램 코드, 디자인, 캐릭터·그림, 애니메이션, 문항과 설명 글)의 저작권은 제작자 혜민쌤에게 있으며, 허락 없이 복제·수정·배포·게시하거나 상업적으로 이용하는 것을 금지합니다.</div>
+  <div>© <span id="yr">2026</span> 혜민쌤의 가상실험실</div>
+</footer>
+
+<div id="modal" class="modal hidden"><div class="card" id="modalBox"></div></div>
+
+<script>
+(() => {
+'use strict';
+const C = window.DVF_CONFIG || {};
+const FORCES = ['중력', '탄성력', '마찰력', '부력'];
+const FDEF = {
+  '중력': '지구가 물체를 지구 중심 방향으로 잡아당기는 힘',
+  '탄성력': '원래 모양으로 되돌아가려는 힘',
+  '마찰력': '접촉면에서 운동을 방해하는 힘',
+  '부력': '물·공기 속 물체를 위로 밀어 올리는 힘'
+};
+const AKEY = 'dvf_auth_v1', TKEY = 'dvf_tok_v1';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+document.getElementById('yr').textContent = C.YEAR || new Date().getFullYear();
+
+/* ---------- 도우미 ---------- */
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
+  return e;
+}
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function sstore(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+function newToken() { const a = new Uint8Array(24); crypto.getRandomValues(a); return [...a].map(b => b.toString(16).padStart(2, '0')).join(''); }
+function show(id) { ['scLoading', 'scJoin', 'scWait', 'scMain', 'scPublic', 'scTeacher'].forEach(x => $('#' + x).classList.toggle('hidden', x !== id)); window.scrollTo(0, 0); }
+function setMsg(box, kind, text) { box.innerHTML = ''; if (text) box.append(el('div', { class: 'msg ' + kind, text })); }
+function ago(t) { const s = (Date.now() - new Date(t)) / 1000; if (s < 60) return '방금'; if (s < 3600) return Math.floor(s / 60) + '분 전'; if (s < 86400) return Math.floor(s / 3600) + '시간 전'; return Math.floor(s / 86400) + '일 전'; }
+
+async function rpc(name, args) {
+  const r = await fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + name, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + C.SUPABASE_ANON_KEY },
+    body: JSON.stringify(args || {})
+  });
+  if (!r.ok) throw new Error('db ' + r.status);
+  return r.json();
+}
+
+function modal(title, bodyNodes, buttons) {
+  const box = $('#modalBox'); box.innerHTML = '';
+  box.append(el('h3', { text: title }), ...[].concat(bodyNodes));
+  const row = el('div', { class: 'mbtns' });
+  buttons.forEach(b => row.append(el('button', { class: 'btn small ' + (b.cls || ''), text: b.text, onclick: () => { if (b.fn && b.fn() === false) return; closeModal(); } })));
+  box.append(row); $('#modal').classList.remove('hidden');
+}
+function closeModal() { $('#modal').classList.add('hidden'); }
+
+/* ---------- 랜덤 닉네임 ---------- */
+const ADJ = ['노래하는', '춤추는', '반짝이는', '용감한', '씩씩한', '상냥한', '날쌘', '똑똑한', '즐거운', '신나는', '빛나는', '힘찬',
+  '탐구하는', '실험하는', '생각하는', '꿈꾸는', '웃는', '달리는', '점프하는', '관찰하는', '든든한', '포근한', '부지런한', '친절한', '재빠른', '튼튼한'];
+const ANI = ['기린', '펭귄', '고양이', '강아지', '수달', '다람쥐', '토끼', '여우', '사자', '호랑이', '돌고래', '고래', '판다', '부엉이',
+  '독수리', '거북이', '햄스터', '사슴', '알파카', '해달', '앵무새', '참새', '치타', '표범', '물개', '오리', '두루미', '고슴도치'];
+const BAD = ['엄마','아빠','어머니','아버지','어머님','아버님','마더','파더','mother','father','mom','dad','mommy','daddy','맘','대디',
+  '김정은','정은','김정일','김일성','김여정','윤석열','석열','이재명','재명','문재인','박근혜','근혜','이명박','명박',
+  '노무현','무현','전두환','두환','김건희','건희','한동훈','동훈','조국','대통령','국힘','국민의힘','민주당','정의당',
+  '트럼프','trump','푸틴','putin','시진핑','히틀러','hitler','나치','일베','북한','좌파','우파','빨갱이','정치',
+  '시발','씨발','씨팔','시팔','ㅅㅂ','ㅆㅂ','ㅂㅅ','병신','븅신','빙신','개새','새끼','쌔끼','존나','졸라','좆','지랄','ㅈㄹ',
+  '닥쳐','미친','미쳤','꺼져','니애미','느금','애미','애비','장애','찐따','등신','멍청','바보','멍텅','똥','찌질','못생',
+  '뚱뚱','돼지','코알라','fuck','shit','bitch','sex','섹스','야동','죽어','죽일','살인','자살'];
+function nickKey(n) { return String(n).toLowerCase().replace(/[^0-9a-z가-힣]/g, ''); }
+function nickBad(n) {
+  const t = String(n || '').trim();
+  if (t.length < 2 || t.length > 12) return '닉네임은 2~12글자로 지어 주세요.';
+  if (!/^[0-9A-Za-z가-힣 ]+$/.test(t)) return '닉네임에는 한글, 영어, 숫자, 띄어쓰기만 쓸 수 있어요.';
+  const k = nickKey(t);
+  if (/^[0-9]+$/.test(k)) return '숫자만으로는 지을 수 없어요.';
+  if (BAD.some(w => k.includes(w))) return '쓸 수 없는 낱말이 들어 있어요. 다른 닉네임을 지어 주세요.';
+  return null;
+}
+function randNick() { return ADJ[Math.floor(Math.random() * ADJ.length)] + ' ' + ANI[Math.floor(Math.random() * ANI.length)]; }
+
+/* ---------- 상태 ---------- */
+let auth = store(AKEY);          // {sid, token}
+let me = null;
+let wallState = { scope: 'mine', cls: 0, view: 'list', force: '전체' };
+let pubState = { scope: 'all', cls: 0, view: 'force', force: '전체' };
+let wallTimer = null;
+
+/* ---------- 시작 ---------- */
+async function boot() {
+  if (!C.SUPABASE_URL || C.SUPABASE_URL.includes('여기에')) {
+    show('scLoading'); $('#scLoading').textContent = 'config.js 설정을 먼저 채워 주세요.'; return;
+  }
+  if (sstore(TKEY)) { openTeacher(); return; }
+  if (auth && auth.sid && auth.token) {
+    try {
+      const w = await rpc('dvf_check_wait', { p_sid: auth.sid, p_token: auth.token });
+      if (w.ok && w.status === 'in') { await loadMe(); show('scMain'); return; }
+      if (w.ok && w.status === 'wait') { show('scWait'); return; }
+      store(AKEY, null); auth = null;
+    } catch (e) { if (!auth) return; $('#scLoading').textContent = '연결이 잘 안 돼요. 잠시 후 새로고침해 주세요.'; return; }
+  }
+  await showJoin();
+}
+
+async function showJoin() {
+  show('scJoin');
+  try { const s = await rpc('dvf_pub_state'); $('#pubOpen').classList.toggle('hidden', !s.public_view); } catch (e) {}
+}
+
+/* ---------- 입장 ---------- */
+$('#diceBtn').onclick = () => { let n; do { n = randNick(); } while (nickBad(n)); $('#inNick').value = n; };
+$('#inSid').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5); });
+$('#joinBtn').onclick = () => {
+  const sid = $('#inSid').value.trim(), nick = $('#inNick').value.trim().replace(/\s+/g, ' ');
+  const box = $('#joinMsg');
+  if (!/^[1-3]\d{4}$/.test(sid)) return setMsg(box, 'no', '학번 5자리를 정확히 써 주세요. (예: 10601)');
+  const c = +sid.slice(1, 3), n = +sid.slice(3);
+  if (c < 1 || c > 15 || n < 1 || n > 45) return setMsg(box, 'no', '학번을 다시 확인해 주세요.');
+  const bad = nickBad(nick); if (bad) return setMsg(box, 'no', bad);
+  modal('이대로 입장할까요?', [
+    el('p', {}, el('b', { text: sid[0] + '학년 ' + c + '반 ' + n + '번' }), el('br'), '닉네임: ', el('b', { text: nick })),
+    el('p', { class: 'hint', text: '입장하면 선생님 허락 없이 학번·닉네임을 바꿀 수 없어요.' })
+  ], [{ text: '다시 쓸래요', cls: 'sub' }, { text: '입장하기', fn: () => { doJoin(sid, nick); } }]);
+};
+async function doJoin(sid, nick) {
+  const box = $('#joinMsg'); const token = newToken();
+  $('#joinBtn').disabled = true;
+  try {
+    const r = await rpc('dvf_join', { p_sid: sid, p_nick: nick, p_token: token });
+    if (!r.ok) return setMsg(box, 'no', r.msg || '입장할 수 없어요. 학번을 확인해 주세요.');
+    auth = { sid, token }; store(AKEY, auth);
+    if (r.status === 'wait') { show('scWait'); return; }
+    await loadMe(); show('scMain');
+  } catch (e) { setMsg(box, 'no', '연결이 잘 안 돼요. 잠시 후 다시 해 주세요.'); }
+  finally { $('#joinBtn').disabled = false; }
+}
+$('#waitCheck').onclick = async () => {
+  try {
+    const w = await rpc('dvf_check_wait', { p_sid: auth.sid, p_token: auth.token });
+    if (w.status === 'in') { await loadMe(); show('scMain'); return; }
+    if (w.status === 'wait') return setMsg($('#waitMsg'), 'info', '아직 승인되지 않았어요. 선생님께 말씀드려 주세요.');
+    store(AKEY, null); auth = null;
+    setMsg($('#waitMsg'), 'no', '승인되지 않았어요. 선생님께 여쭤보세요.');
+    setTimeout(showJoin, 1800);
+  } catch (e) { setMsg($('#waitMsg'), 'no', '연결이 잘 안 돼요.'); }
+};
+
+/* ---------- 학생 화면 ---------- */
+async function loadMe() {
+  const r = await rpc('dvf_me', { p_sid: auth.sid, p_token: auth.token });
+  if (!r.ok) { store(AKEY, null); auth = null; await showJoin(); throw new Error('auth'); }
+  me = r; renderMe();
+}
+function renderMe() {
+  $('#meChip').classList.remove('hidden');
+  $('#meNick').textContent = me.nick;
+  $('#meCls').textContent = me.grade + '-' + me.cls;
+  const need = me.need, cnt = me.count;
+  [1, 2, 3].forEach(i => { const s = $('#s' + i); s.classList.toggle('done', i <= cnt); s.textContent = i <= cnt ? '✔' : i; });
+  $('#needN').textContent = need;
+  $('#progTxt').textContent = cnt >= 3
+    ? '최소 3가지 사례를 모두 통과했어요! (지금까지 ' + cnt + '개)'
+    : '서로 다른 사례를 최소 3가지 조사해서 올려요. 지금 ' + cnt + '개 통과!' + (me.unlocked ? '' : ' (' + need + '개를 통과하면 친구 사례가 열려요)');
+  $('#doneBox').classList.toggle('hidden', cnt < 3);
+  $('#lockBadge').classList.toggle('hidden', me.unlocked);
+  $('#upClosed').classList.toggle('hidden', me.upload_open);
+  $('#upForm').classList.toggle('hidden', !me.upload_open);
+  if (me.pending_nick) $('#nickReqBtn').title = '요청 중: ' + me.pending_nick;
+  const list = $('#myList'); list.innerHTML = '';
+  if (!me.posts.length) list.append(el('div', { class: 'empty', text: '아직 올린 사례가 없어요. 위에서 첫 사례를 올려 보세요!' }));
+  me.posts.slice().reverse().forEach(p => list.append(postCard(p, { showAi: true, delMine: true })));
+}
+
+function postCard(p, opt = {}) {
+  const band = el('div', { class: 'band' }, p.forces.map(f => el('i', { class: 'bg-' + f })));
+  const who = el('div', { class: 'who' },
+    el('span', {}, (p.grade ? p.grade + '학년 ' : '') + p.cls + '반 · ', el('span', { text: p.nick }), p.mine ? el('span', { class: 'mine', text: '나', style: 'margin-left:6px' }) : null),
+    el('span', { text: opt.sid ? p.sid : ago(p.at) }));
+  const card = el('div', { class: 'pc' + (p.hidden ? ' hid' : '') }, band,
+    el('div', { class: 'in' },
+      el('h4', { text: p.title }),
+      el('div', { class: 'chips' }, p.forces.map(f => el('span', { class: 'chip ' + f, text: f }))),
+      el('p', { text: p.body }),
+      opt.showAi && p.comment ? el('div', { class: 'ai', text: p.comment }) : null,
+      p.hidden ? el('div', { class: 'hint', text: '🙈 선생님이 숨긴 사례예요' }) : null,
+      opt.delMine ? el('button', { class: 'btn small sub', text: '지우기', onclick: () => delMine(p) }) : null,
+      opt.teacher ? el('div', { class: 'trow' },
+        el('button', { class: 'btn small sub', text: p.hidden ? '다시 보이기' : '숨기기', onclick: () => tPost(p.id, p.hidden ? 'show' : 'hide') }),
+        el('button', { class: 'btn small danger', text: '삭제', onclick: () => modal('사례 삭제', [el('p', { text: '「' + p.title + '」을(를) 완전히 지울까요?' })], [{ text: '취소', cls: 'sub' }, { text: '삭제', cls: 'danger', fn: () => { tPost(p.id, 'del'); } }]) })) : null,
+      who));
+  return card;
+}
+
+function delMine(p) {
+  modal('사례 지우기', [el('p', { text: '「' + p.title + '」을(를) 지울까요? 지우면 통과 개수도 줄어요.' })],
+    [{ text: '취소', cls: 'sub' }, { text: '지우기', cls: 'danger', fn: async () => {
+      try { await rpc('dvf_del_mine', { p_sid: auth.sid, p_token: auth.token, p_id: p.id }); await loadMe(); } catch (e) {}
+    } }]);
+}
+
+$$('.tab').forEach(t => t.onclick = () => {
+  $$('.tab').forEach(x => x.classList.toggle('on', x === t));
+  const w = t.dataset.tab === 'wall';
+  $('#tabUp').classList.toggle('hidden', w); $('#tabWall').classList.toggle('hidden', !w);
+  clearInterval(wallTimer);
+  if (w) { loadWall(); wallTimer = setInterval(loadWall, 30000); }
+});
+
+/* 업로드 */
+$$('.fp').forEach(b => {
+  const tog = () => b.classList.toggle('on');
+  b.onclick = tog; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } };
+});
+$('#inTitle').oninput = e => $('#cTitle').textContent = e.target.value.length + '/30';
+$('#inBody').oninput = e => $('#cBody').textContent = e.target.value.length + '/300';
+const ERR = {
+  auth: '입장 정보가 맞지 않아요. 선생님께 말씀드려 주세요.', closed: '지금은 사례 올리기가 닫혀 있어요.',
+  dup: '이미 올린 기구·장치예요. 다른 사례를 찾아보세요.', max: '사례는 최대 10개까지 올릴 수 있어요.',
+  tries: '오늘 AI 확인 횟수(25번)를 다 썼어요. 선생님께 말씀드려 주세요.', busy: '오늘 AI 확인이 너무 많아 잠시 쉬고 있어요. 선생님께 말씀드려 주세요.',
+  ai: 'AI가 잠깐 바빠요. 10초 뒤에 다시 눌러 주세요.', slow: '조금 천천히! 5초 뒤에 다시 눌러 주세요.',
+  title: '기구·장치 이름을 2~30글자로 써 주세요.', body: '설명을 15글자 이상 써 주세요.', forces: '이용한 힘을 하나 이상 골라 주세요.'
+};
+$('#sendBtn').onclick = async () => {
+  const box = $('#sendMsg');
+  const title = $('#inTitle').value.trim().replace(/\s+/g, ' ');
+  const body = $('#inBody').value.trim();
+  const forces = $$('.fp.on').map(b => b.dataset.f);
+  if (title.length < 2) return setMsg(box, 'no', ERR.title);
+  if (!forces.length) return setMsg(box, 'no', ERR.forces);
+  if (body.replace(/\s/g, '').length < 15) return setMsg(box, 'no', '설명이 너무 짧아요. 어떤 상황에서 힘이 어떻게 작용하는지 15글자 이상 써 주세요.');
+  if (me.posts.some(p => nickKey(p.title) === nickKey(title))) return setMsg(box, 'no', ERR.dup);
+  if (!C.GAS_URL || C.GAS_URL.includes('여기에')) return setMsg(box, 'no', 'AI 검증 주소(config.js의 GAS_URL)가 아직 없어요.');
+  const btn = $('#sendBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>AI가 확인하는 중…';
+  setMsg(box, 'info', '');
+  try {
+    const r = await fetch(C.GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ act: 'check', sid: auth.sid, token: auth.token, title, forces, body }) });
+    const j = await r.json();
+    if (!j.ok) return setMsg(box, 'no', ERR[j.err] || '잠시 문제가 생겼어요. 다시 눌러 주세요.');
+    if (!j.pass) return setMsg(box, 'no', '🤖 ' + j.msg + '  — 고쳐서 다시 올려 보세요!');
+    setMsg(box, 'ok', '🎉 통과! 🤖 ' + j.msg);
+    $('#inTitle').value = ''; $('#inBody').value = ''; $$('.fp').forEach(b => b.classList.remove('on'));
+    $('#cTitle').textContent = '0/30'; $('#cBody').textContent = '0/300';
+    const was = me.unlocked;
+    await loadMe();
+    if (!was && me.unlocked) modal('친구 사례가 열렸어요! 🔓', [el('p', { text: '② 친구 사례 담벼락에서 우리 반, 다른 반 친구들의 사례를 볼 수 있어요.' })], [{ text: '좋아요' }]);
+  } catch (e) { setMsg(box, 'no', '연결이 잘 안 돼요. 잠시 후 다시 눌러 주세요.'); }
+  finally { btn.disabled = false; btn.textContent = '🤖 AI 확인 받고 올리기'; }
+};
+
+/* 닉네임 변경 요청 */
+$('#nickReqBtn').onclick = () => {
+  const inp = el('input', { class: 't', maxlength: 12, placeholder: '새 닉네임' });
+  const m = el('div');
+  modal('닉네임 바꾸기 요청', [
+    el('p', { text: '선생님이 승인해야 바뀌어요.' + (me.pending_nick ? ' (지금 요청 중: ' + me.pending_nick + ')' : '') }),
+    el('div', { class: 'nickrow' }, inp, el('button', { class: 'dice', text: '🎲', onclick: () => { let n; do { n = randNick(); } while (nickBad(n)); inp.value = n; } })),
+    el('div', { class: 'notice', text: '⚠️ 닉네임에 실명을 쓰지 마세요!' }), m
+  ], [{ text: '취소', cls: 'sub' }, { text: '요청하기', fn: () => {
+    const n = inp.value.trim(); const bad = nickBad(n);
+    if (bad) { setMsg(m, 'no', bad); return false; }
+    rpc('dvf_nick_request', { p_sid: auth.sid, p_token: auth.token, p_nick: n }).then(r => {
+      if (!r.ok) modal('요청할 수 없어요', [el('p', { text: r.msg || '다시 해 주세요.' })], [{ text: '확인' }]);
+      else { me.pending_nick = n; modal('요청했어요', [el('p', { text: '선생님이 승인하면 「' + n + '」(으)로 바뀌어요.' })], [{ text: '확인' }]); }
+    });
+  } }]);
+};
+
+/* ---------- 담벼락 ---------- */
+async function loadWall() {
+  const box = $('#tabWall');
+  try {
+    const r = await rpc('dvf_wall', { p_sid: auth.sid, p_token: auth.token });
+    if (!r.ok) return;
+    if (r.locked) {
+      box.innerHTML = '';
+      box.append(el('div', { class: 'card locked' }, el('div', { class: 'big', text: '🔒' }),
+        el('h3', { text: '내 사례를 ' + r.need + '개 통과하면 열려요' }),
+        el('p', { text: '지금 ' + r.count + '개 통과했어요. 먼저 ① 탭에서 사례를 올려 보세요!' })));
+      return;
+    }
+    renderWall(box, r.posts, wallState, { myCls: me.cls, myGrade: me.grade, isPublic: false });
+  } catch (e) {}
+}
+
+function renderWall(box, posts, st, ctx) {
+  box.innerHTML = '';
+  const bar = el('div', { class: 'wallbar' });
+  // 반 고르기
+  const scopeSeg = el('div', { class: 'seg' });
+  const opts = ctx.isPublic ? [['all', '모든 반']] : [['mine', '우리 반'], ['all', '모든 반']];
+  opts.forEach(([v, t]) => scopeSeg.append(el('button', { class: st.scope === v && !st.cls ? 'on' : '', text: t, onclick: () => { st.scope = v; st.cls = 0; renderWall(box, posts, st, ctx); } })));
+  const sel = el('select', { class: 't', onchange: e => { st.cls = +e.target.value; renderWall(box, posts, st, ctx); } });
+  sel.append(el('option', { value: 0, text: '반 골라 보기' }));
+  for (let i = 1; i <= (C.CLASS_COUNT || 7); i++) { const o = el('option', { value: i, text: i + '반' }); if (st.cls === i) o.selected = true; sel.append(o); }
+  // 보기 방식
+  const viewSeg = el('div', { class: 'seg' });
+  [['list', '📋 최신순'], ['force', '🧲 힘별로']].forEach(([v, t]) => viewSeg.append(el('button', { class: st.view === v ? 'on' : '', text: t, onclick: () => { st.view = v; renderWall(box, posts, st, ctx); } })));
+  bar.append(scopeSeg, sel, viewSeg,
+    el('button', { class: 'btn small sub', text: '🔄', title: '새로고침', onclick: () => ctx.isPublic ? loadPublic() : loadWall() }));
+  box.append(bar);
+
+  let list = posts;
+  if (st.cls) list = list.filter(p => p.cls === st.cls);
+  else if (st.scope === 'mine') list = list.filter(p => p.cls === ctx.myCls && p.grade === ctx.myGrade);
+  const scopeName = st.cls ? st.cls + '반' : (st.scope === 'mine' ? '우리 반' : '모든 반');
+
+  if (st.view === 'list') {
+    const fc = el('div', { class: 'fchips', style: 'margin-bottom:12px' });
+    ['전체', ...FORCES].forEach(f => fc.append(el('button', { 'data-f': f, class: st.force === f ? 'on' : '',
+      text: f + ' ' + (f === '전체' ? list.length : list.filter(p => p.forces.includes(f)).length),
+      onclick: () => { st.force = f; renderWall(box, posts, st, ctx); } })));
+    box.append(fc);
+    const l2 = st.force === '전체' ? list : list.filter(p => p.forces.includes(st.force));
+    const cards = el('div', { class: 'cards' });
+    if (!l2.length) box.append(el('div', { class: 'empty', text: scopeName + '에 아직 올라온 사례가 없어요.' }));
+    else { l2.forEach(p => cards.append(postCard(p))); box.append(cards); }
+  } else {
+    FORCES.forEach(f => {
+      const l2 = list.filter(p => p.forces.includes(f));
+      const sec = el('div', { class: 'fsec' },
+        el('div', { class: 'head bg-' + f }, el('h3', { text: f }), el('span', { text: FDEF[f] }), el('b', { text: l2.length + '개' })));
+      if (!l2.length) sec.append(el('div', { class: 'empty', text: scopeName + '에 아직 ' + f + ' 사례가 없어요.' }));
+      else { const cards = el('div', { class: 'cards' }); l2.forEach(p => cards.append(postCard(p))); sec.append(cards); }
+      box.append(sec);
+    });
+  }
+}
+
+/* ---------- 로그인 없이 보기 ---------- */
+$('#pubBtn').onclick = () => { show('scPublic'); loadPublic(); };
+$('#pubBack').onclick = () => { clearInterval(wallTimer); showJoin(); };
+async function loadPublic() {
+  try {
+    const r = await rpc('dvf_public_wall');
+    if (!r.ok) { $('#pubWall').innerHTML = ''; $('#pubWall').append(el('div', { class: 'empty', text: '지금은 로그인 없이 보기가 닫혀 있어요.' })); return; }
+    renderWall($('#pubWall'), r.posts, pubState, { isPublic: true });
+  } catch (e) {}
+}
+
+/* ---------- 교사 ---------- */
+let tData = null, tTimer = null, tCls = 0;
+$('#teacherBtn').onclick = () => {
+  if (sstore(TKEY)) return openTeacher();
+  const inp = el('input', { class: 't', type: 'password', placeholder: '교사 비밀번호', autocomplete: 'off' });
+  const m = el('div');
+  const go = async () => {
+    try {
+      const r = await rpc('dvf_t_login', { p_pw: inp.value });
+      if (!r.ok) { setMsg(m, 'no', r.err === 'locked' ? '여러 번 틀려서 10분 동안 잠겼어요.' : '비밀번호가 맞지 않아요.'); return; }
+      sstore(TKEY, r.tok); closeModal(); openTeacher();
+    } catch (e) { setMsg(m, 'no', '연결이 잘 안 돼요.'); }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  modal('교사 모드', [inp, m], [{ text: '취소', cls: 'sub' }, { text: '들어가기', fn: () => { go(); return false; } }]);
+  setTimeout(() => inp.focus(), 50);
+};
+async function openTeacher() {
+  show('scTeacher'); clearInterval(wallTimer);
+  await tLoad();
+  clearInterval(tTimer); tTimer = setInterval(tLoad, 20000);
+}
+async function tLoad() {
+  const tok = sstore(TKEY); if (!tok) return;
+  try {
+    const r = await rpc('dvf_t_state', { p_tok: tok });
+    if (!r.ok) { sstore(TKEY, null); clearInterval(tTimer); modal('교사 모드가 끝났어요', [el('p', { text: '다시 비밀번호를 넣어 주세요.' })], [{ text: '확인', fn: () => { leaveTeacher(); } }]); return; }
+    tData = r; tRender();
+  } catch (e) {}
+}
+function tRender() {
+  const d = tData;
+  $('#togUpload').classList.toggle('on', d.upload_open);
+  $('#togPublic').classList.toggle('on', d.public_view);
+  $('#needSel').value = String(d.need);
+  // 요청
+  const reqs = $('#reqList'); reqs.innerHTML = '';
+  let n = 0;
+  d.students.forEach(s => {
+    if (s.pending_dev) { n++; reqs.append(el('div', { class: 'req' },
+      el('div', { class: 'w', text: '📱 ' + s.sid + ' (' + s.nick + ') — 다른 기기에서 입장 요청' }),
+      el('button', { class: 'btn small okc', text: '승인', onclick: () => tAct('dvf_t_device', { p_sid: s.sid, p_yes: true }) }),
+      el('button', { class: 'btn small sub', text: '거절', onclick: () => tAct('dvf_t_device', { p_sid: s.sid, p_yes: false }) }))); }
+    if (s.pending_nick) { n++; reqs.append(el('div', { class: 'req' },
+      el('div', { class: 'w' }, '✏️ ' + s.sid + ' 닉네임 변경: ', el('span', { text: s.nick }), ' → ', el('b', { text: s.pending_nick })),
+      el('button', { class: 'btn small okc', text: '승인', onclick: () => tAct('dvf_t_nick', { p_sid: s.sid, p_yes: true }) }),
+      el('button', { class: 'btn small sub', text: '거절', onclick: () => tAct('dvf_t_nick', { p_sid: s.sid, p_yes: false }) }))); }
+  });
+  $('#reqN').textContent = n ? '(' + n + ')' : '';
+  if (!n) reqs.append(el('div', { class: 'hint', text: '기다리는 요청이 없어요.' }));
+  // 반 선택
+  const sel = $('#tCls'); const keep = tCls; sel.innerHTML = '';
+  const clsList = [...new Set(d.students.map(s => s.grade * 100 + s.cls))].sort((a, b) => a - b);
+  sel.append(el('option', { value: 0, text: '모든 반' }));
+  clsList.forEach(k => { const o = el('option', { value: k, text: Math.floor(k / 100) + '학년 ' + (k % 100) + '반' }); if (k === keep) o.selected = true; sel.append(o); });
+  // 진행표
+  const need = d.need;
+  const studs = d.students.filter(s => !tCls || s.grade * 100 + s.cls === tCls);
+  const done3 = studs.filter(s => s.count >= 3).length;
+  $('#tSum').innerHTML = '';
+  $('#tSum').append(el('div', { text: '입장 ' + studs.length + '명' }), el('div', { text: '3개 이상 완료 ' + done3 + '명' }),
+    el('div', { text: '아직 ' + (studs.length - done3) + '명' }), el('div', { text: '담벼락 열린 학생 ' + studs.filter(s => s.count >= need).length + '명' }));
+  const tb = $('#tBody'); tb.innerHTML = '';
+  studs.forEach(s => tb.append(el('tr', {},
+    el('td', { text: s.sid }), el('td', { text: s.nick }),
+    el('td', { text: s.count + '개' }),
+    el('td', { class: s.count >= 3 ? 'yes' : 'nope', text: s.count >= 3 ? '✔ 완료' : '✗' }),
+    el('td', { text: ago(s.last) }),
+    el('td', {}, el('div', { class: 'trow' },
+      el('button', { class: 'btn small sub', text: '닉네임 바꾸기', onclick: () => tSetNick(s) }),
+      el('button', { class: 'btn small sub', text: '기록 지우기', onclick: () => modal('학생 기록 지우기', [el('p', { text: s.sid + ' (' + s.nick + ')의 입장 기록과 올린 사례를 모두 지울까요? 학생은 처음부터 다시 입장해요.' })],
+        [{ text: '취소', cls: 'sub' }, { text: '지우기', cls: 'danger', fn: () => { tAct('dvf_t_student_del', { p_sid: s.sid }); } }]) }))))));
+  if (!studs.length) tb.append(el('tr', {}, el('td', { colspan: 6, class: 'hint', text: '아직 입장한 학생이 없어요.' })));
+  // 사례
+  const pb = $('#tPosts'); pb.innerHTML = '';
+  const posts = d.posts.filter(p => !tCls || p.grade * 100 + p.cls === tCls);
+  if (!posts.length) pb.append(el('div', { class: 'empty', text: '올라온 사례가 없어요.' }));
+  else { const cards = el('div', { class: 'cards' }); posts.forEach(p => cards.append(postCard(p, { showAi: true, teacher: true, sid: true }))); pb.append(cards); }
+}
+$('#tCls').onchange = e => { tCls = +e.target.value; tRender(); };
+async function tAct(fn, args) {
+  try {
+    const r = await rpc(fn, Object.assign({ p_tok: sstore(TKEY) }, args));
+    if (!r.ok && r.err === 'dup') modal('승인할 수 없어요', [el('p', { text: '같은 반에 같은 닉네임이 있어요.' })], [{ text: '확인' }]);
+    else if (!r.ok && r.msg) modal('바꿀 수 없어요', [el('p', { text: r.msg })], [{ text: '확인' }]);
+  } catch (e) {}
+  await tLoad();
+}
+function tPost(id, act) { tAct('dvf_t_post', { p_id: id, p_act: act }); }
+function tSetNick(s) {
+  const inp = el('input', { class: 't', maxlength: 12, value: '' });
+  modal(s.sid + ' 닉네임 바꾸기', [el('p', { text: '지금: ' + s.nick }), el('div', { class: 'nickrow' }, inp,
+    el('button', { class: 'dice', text: '🎲', onclick: () => { let n; do { n = randNick(); } while (nickBad(n)); inp.value = n; } }))],
+    [{ text: '취소', cls: 'sub' }, { text: '바꾸기', fn: () => { tAct('dvf_t_set_nick', { p_sid: s.sid, p_nick: inp.value.trim() }); } }]);
+}
+$('#togUpload').onclick = () => tAct('dvf_t_set', { p_key: 'upload_open', p_val: String(!tData.upload_open) });
+$('#togPublic').onclick = () => tAct('dvf_t_set', { p_key: 'public_view', p_val: String(!tData.public_view) });
+$('#needSel').onchange = e => tAct('dvf_t_set', { p_key: 'need', p_val: e.target.value });
+$('#tRefresh').onclick = tLoad;
+$('#tExit').onclick = () => leaveTeacher(true);
+$('#tLogout').onclick = async () => { try { await rpc('dvf_t_logout', { p_tok: sstore(TKEY) }); } catch (e) {} sstore(TKEY, null); leaveTeacher(); };
+async function leaveTeacher() {
+  clearInterval(tTimer);
+  if (auth && auth.sid) { try { await loadMe(); show('scMain'); return; } catch (e) {} }
+  showJoin();
+}
+
+boot();
+})();
+</script>
+</body>
+</html>
