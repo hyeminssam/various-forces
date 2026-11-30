@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>다양한 힘 탐구실</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,6 +82,13 @@ textarea.t{min-height:140px;resize:vertical;line-height:1.55}
 .slot{width:64px;height:84px;border-radius:12px;border:3px dashed var(--line);display:grid;place-items:center;font-family:'Jua';font-size:1.8rem;color:var(--line);background:#fff}
 .slot.done{border:3px solid var(--ink);color:#fff;background:var(--ink);transform:rotate(-3deg)}
 .slot.done:nth-child(2n){transform:rotate(3deg)}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slots:has(.slot:nth-child(7)) .slot{width:48px;height:62px;font-size:1.4rem}
+.slot.extra{background:var(--f);border-color:var(--f)}
+.stepper{display:flex;align-items:center;gap:6px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:1.5rem;font-weight:900;line-height:1}
+.stepper button:hover{border-color:var(--soft)}
+.stepper b{min-width:40px;text-align:center;font-size:1.6rem;font-family:'Jua';font-weight:400}
 .progress .txt{flex:1;min-width:220px;font-weight:700;font-size:1.1rem}
 .done-box{margin-top:16px;background:linear-gradient(135deg,#E2F6EC,#E1F0FD);border-radius:14px;padding:16px;font-weight:700}
 
@@ -164,6 +172,52 @@ table.tb{width:100%;border-collapse:collapse;font-size:1rem;background:#fff}
 .sum{display:flex;gap:10px;flex-wrap:wrap}
 .sum div{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:800}
 
+/* 학번 가리기 */
+body.mask .sidc, body.mask .tact{display:none!important}
+
+/* 수업용 큰 화면 — 포스트잇 */
+.show{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#FBF7EE;
+  background-image:radial-gradient(#E6DCC6 1.6px,transparent 1.6px);background-size:28px 28px;
+  --fs:1;padding:0 0 40px}
+.shTop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;
+  background:rgba(251,247,238,.94);backdrop-filter:blur(6px);border-bottom:2px dashed #E3D7BD}
+.shTitle{font-family:'Jua';font-size:1.6rem;color:#3B3324;margin-right:auto}
+.shTitle b{font-weight:400;color:var(--brand-d)}
+.shSel{border:2px solid #E3D7BD;background:#fff;border-radius:12px;padding:6px 12px;font-size:1.1rem;font-weight:800}
+.shTabs{display:flex;gap:6px;flex-wrap:wrap}
+.shTabs button{border:2px solid #E3D7BD;background:#fff;border-radius:999px;padding:6px 16px;font-weight:900;font-size:1.05rem;color:#6E6452}
+.shTabs button.on{color:#fff;border-color:transparent}
+.shTabs button.on[data-f="전체"]{background:#3B3324}
+.shTabs button.on[data-f="중력"]{background:var(--g)} .shTabs button.on[data-f="탄성력"]{background:var(--e)}
+.shTabs button.on[data-f="마찰력"]{background:var(--f)} .shTabs button.on[data-f="부력"]{background:var(--b)}
+.shBtns{display:flex;gap:6px;flex-wrap:wrap}
+.xbtn{border:2px solid #E3D7BD;background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:1rem;color:#3B3324}
+.xbtn:hover{border-color:#B9A985}
+.shHead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 26px 6px;padding:14px 22px;border-radius:18px;color:#fff;
+  box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.shHead h2{margin:0;font-family:'Jua';font-weight:400;font-size:calc(2.1rem * var(--fs))}
+.shHead span{font-size:calc(1.15rem * var(--fs));opacity:.95}
+.shHead b{margin-left:auto;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 16px;font-size:calc(1.2rem * var(--fs))}
+.shHead.all{background:#3B3324}
+.board{columns:calc(330px * var(--fs)) auto;column-gap:28px;padding:22px 30px}
+.note{break-inside:avoid;display:inline-block;width:100%;margin:14px 0 22px;position:relative;
+  padding:30px 22px 18px;border-radius:3px 3px 18px 3px;color:#2E2A22;
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 12px 18px -10px rgba(60,45,10,.35);
+  transform:rotate(var(--rot,0deg));transition:transform .15s}
+.note:hover{transform:rotate(0) scale(1.02);z-index:1}
+.note::before{content:'';position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);transform:rotate(var(--tape,-3deg));box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.note.c0{background:#FFF1A8} .note.c1{background:#FFD3E2} .note.c2{background:#C9F2DD}
+.note.c3{background:#CDE7FF} .note.c4{background:#E4D9FF} .note.c5{background:#FFDDBE}
+.note .who{display:flex;align-items:center;gap:10px;font-weight:800;font-size:calc(1.05rem * var(--fs));color:#5A5140}
+.note .ava{width:calc(46px * var(--fs));height:calc(46px * var(--fs));border-radius:50%;background:rgba(255,255,255,.7);
+  display:grid;place-items:center;font-size:calc(1.6rem * var(--fs));flex:none}
+.note h4{margin:12px 0 8px;font-family:'Jua';font-weight:400;font-size:calc(1.9rem * var(--fs));line-height:1.2;word-break:keep-all}
+.note p{margin:10px 0 0;font-size:calc(1.3rem * var(--fs));line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.note .chips .chip{font-size:calc(.95rem * var(--fs));border:1.5px solid currentColor;background:rgba(255,255,255,.6)}
+.shEmpty{text-align:center;color:#8A7F68;font-size:1.5rem;padding:80px 20px;font-family:'Jua'}
+.shToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#3B3324;color:#fff;border-radius:999px;padding:10px 22px;font-weight:800;z-index:3}
+
 /* 모달 */
 .modal{position:fixed;inset:0;background:rgba(20,24,35,.5);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .card{max-width:460px;width:100%}
@@ -234,12 +288,12 @@ footer .tbtn{margin-top:8px}
     <div id="tabUp">
       <div class="card">
         <div class="progress">
-          <div class="slot" id="s1">1</div><div class="slot" id="s2">2</div><div class="slot" id="s3">3</div>
+          <div class="slots" id="slots"></div>
           <div class="txt" id="progTxt"></div>
         </div>
         <div class="done-box hidden" id="doneBox">
-          🎉 사례 <span id="needN">3</span>개를 모두 통과했어요! 이제 ② 담벼락에서 다른 반 친구들의 사례도 볼 수 있어요.<br>
-          📖 교과서 181쪽 <b>스스로 평가하기 1, 2번</b>을 풀어 보세요. 사례는 더 올려도 돼요(최대 10개).
+          🎉 사례 <span id="goalN">3</span>개를 모두 통과했어요! <span id="doneWall"></span><br>
+          📖 교과서 181쪽 <b>스스로 평가하기 1, 2번</b>을 풀어 보세요. <span id="doneMore"></span>
         </div>
       </div>
 
@@ -261,6 +315,7 @@ footer .tbtn{margin-top:8px}
             <div class="hint">💡 같은 기구라도 여러 힘이 작용할 수 있어요. 이름만 쓰지 말고 <b>상황</b>을 함께 써요.</div>
             <button class="btn" id="sendBtn" style="width:100%;margin-top:16px">🤖 AI 확인 받고 올리기</button>
             <div id="sendMsg"></div>
+            <div id="fullMsg"></div>
           </div>
         </div>
         <div class="card side">
@@ -311,8 +366,13 @@ footer .tbtn{margin-top:8px}
         <div class="trow">
           <div class="switch"><div class="lab">사례 올리기<small>끄면 학생이 새 사례를 올릴 수 없어요</small></div><button class="tog" id="togUpload"></button></div>
           <div class="switch"><div class="lab">로그인 없이 보기<small>켜면 입장하지 않고도 모든 반 담벼락을 볼 수 있어요 (글쓰기 불가)</small></div><button class="tog" id="togPublic"></button></div>
-          <div class="switch"><div class="lab">친구 사례가 열리는 개수<small>이 개수만큼 통과해야 담벼락이 열려요</small></div>
-            <select class="t" id="needSel" style="width:auto;font-size:1.1rem;padding:6px 10px"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+          <div class="switch"><div class="lab">올려야 하는 사례 개수<small>이만큼 통과하면 "완료" — 바꾸면 학생 화면에 바로 반영돼요</small></div>
+            <div class="stepper" data-key="goal"><button data-d="-1" aria-label="줄이기">−</button><b id="goalV">3</b><button data-d="1" aria-label="늘리기">+</button></div></div>
+          <div class="switch"><div class="lab">최대 개수<small>학생 한 명이 올릴 수 있는 가장 많은 개수</small></div>
+            <div class="stepper" data-key="max"><button data-d="-1" aria-label="줄이기">−</button><b id="maxV">10</b><button data-d="1" aria-label="늘리기">+</button></div></div>
+          <div class="switch"><div class="lab">친구 사례가 열리는 개수<small>이 개수만큼 통과해야 담벼락이 열려요 (올려야 하는 개수보다 클 수 없어요)</small></div>
+            <div class="stepper" data-key="need"><button data-d="-1" aria-label="줄이기">−</button><b id="needV">3</b><button data-d="1" aria-label="늘리기">+</button></div></div>
+          <div class="switch"><div class="lab">학번 가리기<small>교사 화면을 TV에 띄울 때 켜요 — 학번과 관리 버튼이 숨겨져요</small></div><button class="tog" id="togMask"></button></div>
         </div>
       </div>
       <div class="card" id="reqCard">
@@ -325,10 +385,15 @@ footer .tbtn{margin-top:8px}
           <select class="t" id="tCls" style="width:auto;font-size:1rem;padding:6px 10px"></select>
         </div>
         <div class="sum" id="tSum" style="margin-bottom:10px"></div>
-        <div class="tscroll"><table class="tb"><thead><tr><th>학번</th><th>닉네임</th><th>통과한 사례</th><th>완료</th><th>최근 접속</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
+        <div class="tscroll"><table class="tb"><thead><tr><th class="sidc">학번</th><th>닉네임</th><th>통과한 사례</th><th>완료</th><th>최근 접속</th><th class="tact"></th></tr></thead><tbody id="tBody"></tbody></table></div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 12px">올라온 사례 관리 <span class="hint">(숨기면 담벼락에서 안 보여요)</span></h3>
+        <div class="trow" style="margin-bottom:12px">
+          <h3 style="margin:0;flex:1">🗂 사례 모아 보기 <span class="hint tact">(숨기면 담벼락에서 안 보여요)</span></h3>
+          <select class="t" id="tCls2" style="width:auto;font-size:1rem;padding:6px 10px"></select>
+          <button class="btn small" id="showBtn">🖥 수업용 큰 화면으로 보기</button>
+        </div>
+        <div class="fchips" id="tForce" style="margin-bottom:12px"></div>
         <div id="tPosts"></div>
       </div>
     </div>
@@ -341,6 +406,26 @@ footer .tbtn{margin-top:8px}
 </footer>
 
 <div id="modal" class="modal hidden"><div class="card" id="modalBox"></div></div>
+
+<!-- 수업용 큰 화면 (학번 없음) -->
+<div id="show" class="show hidden" role="dialog" aria-label="수업용 큰 화면">
+  <div class="shTop">
+    <div class="shTitle">우리 주변에서 사용하는 <b>다양한 힘</b></div>
+    <select id="shCls" class="shSel" aria-label="반 고르기"></select>
+    <div class="shTabs" id="shTabs"></div>
+    <div class="shBtns">
+      <button class="xbtn" id="shPrev" title="이전 (←)">◀</button>
+      <button class="xbtn" id="shNext" title="다음 (→)">▶</button>
+      <button class="xbtn" id="shSmall" title="글씨 작게">가−</button>
+      <button class="xbtn" id="shBig" title="글씨 크게">가+</button>
+      <button class="xbtn" id="shReload" title="새로 올라온 사례 불러오기">🔄 새 글 불러오기</button>
+      <button class="xbtn" id="shClose">✕ 닫기</button>
+    </div>
+  </div>
+  <div class="shHead" id="shHead"></div>
+  <div class="board" id="shBoard"></div>
+  <div class="shToast hidden" id="shToast"></div>
+</div>
 
 <script>
 (() => {
@@ -399,7 +484,7 @@ function closeModal() { $('#modal').classList.add('hidden'); }
 /* ---------- 랜덤 닉네임 ---------- */
 const ADJ = ['노래하는', '춤추는', '반짝이는', '용감한', '씩씩한', '상냥한', '날쌘', '똑똑한', '즐거운', '신나는', '빛나는', '힘찬',
   '탐구하는', '실험하는', '생각하는', '꿈꾸는', '웃는', '달리는', '점프하는', '관찰하는', '든든한', '포근한', '부지런한', '친절한', '재빠른', '튼튼한'];
-const ANI = ['기린', '펭귄', '고양이', '강아지', '수달', '다람쥐', '토끼', '여우', '사자', '호랑이', '돌고래', '고래', '판다', '부엉이',
+const ANI = ['기린', '펭귄', '고양이', '강아지', '수달', '다람쥐', '토끼', '여우', '사자', '호랑이', '돌고래', '고래', '판다',
   '독수리', '거북이', '햄스터', '사슴', '알파카', '해달', '앵무새', '참새', '치타', '표범', '물개', '오리', '두루미', '고슴도치'];
 const BAD = ['엄마','아빠','어머니','아버지','어머님','아버님','마더','파더','mother','father','mom','dad','mommy','daddy','맘','대디',
   '김정은','정은','김정일','김일성','김여정','윤석열','석열','이재명','재명','문재인','박근혜','근혜','이명박','명박',
@@ -426,6 +511,11 @@ let me = null;
 let wallState = { scope: 'mine', cls: 0, view: 'list', force: '전체' };
 let pubState = { scope: 'all', cls: 0, view: 'force', force: '전체' };
 let wallTimer = null;
+// 선생님이 개수·열기/닫기를 바꾸면 학생 화면에도 15초 안에 반영 (쓰고 있던 글은 그대로)
+setInterval(() => {
+  if (!auth || !me || $('#scMain').classList.contains('hidden') || document.hidden || $('#sendBtn').disabled) return;
+  loadMe().catch(() => {});
+}, 15000);
 
 /* ---------- 시작 ---------- */
 async function boot() {
@@ -497,13 +587,21 @@ function renderMe() {
   $('#meChip').classList.remove('hidden');
   $('#meNick').textContent = me.nick;
   $('#meCls').textContent = me.grade + '-' + me.cls;
-  const need = me.need, cnt = me.count;
-  [1, 2, 3].forEach(i => { const s = $('#s' + i); s.classList.toggle('done', i <= cnt); s.textContent = i <= cnt ? '✔' : i; });
-  $('#needN').textContent = need;
-  $('#progTxt').textContent = cnt >= 3
-    ? '최소 3가지 사례를 모두 통과했어요! (지금까지 ' + cnt + '개)'
-    : '서로 다른 사례를 최소 3가지 조사해서 올려요. 지금 ' + cnt + '개 통과!' + (me.unlocked ? '' : ' (' + need + '개를 통과하면 친구 사례가 열려요)');
-  $('#doneBox').classList.toggle('hidden', cnt < 3);
+  const need = me.need, cnt = me.count, goal = me.goal || 3, max = me.max || 10;
+  const slots = $('#slots'); slots.innerHTML = '';
+  for (let i = 1; i <= goal; i++) slots.append(el('div', { class: 'slot' + (i <= cnt ? ' done' : ''), text: i <= cnt ? '✔' : i }));
+  if (cnt > goal) slots.append(el('div', { class: 'slot done extra', text: '+' + (cnt - goal) }));
+  $('#goalN').textContent = goal;
+  $('#doneWall').textContent = me.unlocked ? '② 담벼락에서 다른 반 친구들의 사례도 볼 수 있어요.' : '';
+  $('#doneMore').textContent = cnt < max ? '사례는 더 올려도 돼요(최대 ' + max + '개).' : '';
+  $('#progTxt').textContent = cnt >= goal
+    ? '최소 ' + goal + '가지 사례를 모두 통과했어요! (지금까지 ' + cnt + '개)'
+    : '서로 다른 사례를 최소 ' + goal + '가지 조사해서 올려요. 지금 ' + cnt + '개 통과!' + (me.unlocked ? '' : ' (' + need + '개를 통과하면 친구 사례가 열려요)');
+  $('#doneBox').classList.toggle('hidden', cnt < goal);
+  ERR.max = '사례는 최대 ' + max + '개까지 올릴 수 있어요.';
+  const full = cnt >= max;
+  $('#sendBtn').classList.toggle('hidden', full);
+  setMsg($('#fullMsg'), 'info', full && me.upload_open ? '최대 ' + max + '개를 모두 올렸어요! 더 올리고 싶으면 내 사례를 하나 지우거나 선생님께 말씀드려요.' : '');
   $('#lockBadge').classList.toggle('hidden', me.unlocked);
   $('#upClosed').classList.toggle('hidden', me.upload_open);
   $('#upForm').classList.toggle('hidden', !me.upload_open);
@@ -572,12 +670,42 @@ $('#sendBtn').onclick = async () => {
   if (body.replace(/\s/g, '').length < 15) return setMsg(box, 'no', '설명이 너무 짧아요. 어떤 상황에서 힘이 어떻게 작용하는지 15글자 이상 써 주세요.');
   if (me.posts.some(p => nickKey(p.title) === nickKey(title))) return setMsg(box, 'no', ERR.dup);
   if (!C.GAS_URL || C.GAS_URL.includes('여기에')) return setMsg(box, 'no', 'AI 검증 주소(config.js의 GAS_URL)가 아직 없어요.');
-  const btn = $('#sendBtn'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span>AI가 확인하는 중…';
+  const btn = $('#sendBtn'); btn.disabled = true;
+  const spin = t => { btn.innerHTML = '<span class="spin"></span>'; btn.append(t); };
+  spin('AI가 확인하는 중…');
   setMsg(box, 'info', '');
   try {
-    const r = await fetch(C.GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ act: 'check', sid: auth.sid, token: auth.token, title, forces, body }) });
-    const j = await r.json();
+    // 여럿이 동시에 누르면 서버가 한꺼번에 받지 못할 때가 있어서, 실패하면 잠깐 기다렸다가 자동으로 다시 보냅니다.
+    const TRIES = 5;
+    const sleep = ms => new Promise(res => setTimeout(res, ms));
+    const retryable = j => !j || ['server', 'db', 'slow'].includes(j.err) || (j.err === 'ai' && (!j.why || ['busy', 'empty', 'ai'].includes(j.why)));
+    let j = null, sentOnce = false;
+    await sleep(Math.floor(Math.random() * 1500));          // 같은 순간에 누른 친구들과 조금씩 어긋나게
+    for (let n = 1; n <= TRIES; n++) {
+      if (n > 1) {
+        spin('친구들이 한꺼번에 올리는 중이라 줄 서서 기다려요… (' + n + '/' + TRIES + ')');
+        setMsg(box, 'info', '⏳ 서버가 바빠서 자동으로 다시 보내고 있어요. 쓴 글은 그대로 있으니 기다려 주세요!');
+        await sleep(3500 + (n - 2) * 2500 + Math.floor(Math.random() * 3000));
+      }
+      j = null;
+      try {
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 45000);
+        const r = await fetch(C.GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal,
+          body: JSON.stringify({ act: 'check', sid: auth.sid, token: auth.token, title, forces, body }) });
+        clearTimeout(tm);
+        j = JSON.parse(await r.text());                     // 서버가 오류 화면(글자)을 보내면 여기서 실패 → 다시 시도
+      } catch (e) { j = null; sentOnce = true; }
+      // 앞에서 보낸 것이 사실은 저장됐는데 답만 못 받은 경우 → '이미 올림'이 오면 내 목록에서 확인
+      if (j && j.err === 'dup' && sentOnce) {
+        await loadMe();
+        if (me.posts.some(p => nickKey(p.title) === nickKey(title))) { j = { ok: true, pass: true, msg: '잘 올라갔어요!' }; }
+      }
+      if (j && j.err === 'ai' && j.why === 'busy') sentOnce = true;
+      if (!retryable(j)) break;
+      if (j && (j.err === 'server' || j.err === 'db')) sentOnce = true;
+    }
+    if (!j) return setMsg(box, 'no', '지금 친구들이 한꺼번에 올리고 있어서 연결이 안 됐어요. 쓴 글은 그대로 있으니 30초쯤 뒤에 다시 눌러 주세요.');
+    if (!j.ok && retryable(j)) return setMsg(box, 'no', '지금 AI가 많이 바빠요. 쓴 글은 그대로 있으니 30초쯤 뒤에 다시 눌러 주세요.' + (j.why ? ' (오류: ' + j.why + ')' : ''));
     if (!j.ok && j.err === 'ai') {
       const WHY = { key: 'AI 연결 키 문제예요. 선생님께 "AI 키 확인"이라고 말씀드려 주세요.',
         model: 'AI 설정 문제예요. 선생님께 "AI 모델 이름 확인"이라고 말씀드려 주세요.',
@@ -594,7 +722,7 @@ $('#sendBtn').onclick = async () => {
     const was = me.unlocked;
     await loadMe();
     if (!was && me.unlocked) modal('친구 사례가 열렸어요! 🔓', [el('p', { text: '② 친구 사례 담벼락에서 우리 반, 다른 반 친구들의 사례를 볼 수 있어요.' })], [{ text: '좋아요' }]);
-  } catch (e) { setMsg(box, 'no', '연결이 잘 안 돼요. 잠시 후 다시 눌러 주세요.'); }
+  } catch (e) { setMsg(box, 'no', '연결이 잘 안 돼요. 쓴 글은 그대로 있으니 잠시 후 다시 눌러 주세요.'); }
   finally { btn.disabled = false; btn.textContent = '🤖 AI 확인 받고 올리기'; }
 };
 
@@ -689,7 +817,7 @@ async function loadPublic() {
 }
 
 /* ---------- 교사 ---------- */
-let tData = null, tTimer = null, tCls = 0;
+let tData = null, tTimer = null, tCls = 0, tForce = '전체', tMask = false;
 $('#teacherBtn').onclick = () => {
   if (sstore(TKEY)) return openTeacher();
   const inp = el('input', { class: 't', type: 'password', placeholder: '교사 비밀번호', autocomplete: 'off' });
@@ -706,7 +834,7 @@ $('#teacherBtn').onclick = () => {
   setTimeout(() => inp.focus(), 50);
 };
 async function openTeacher() {
-  show('scTeacher'); clearInterval(wallTimer);
+  show('scTeacher'); clearInterval(wallTimer); setMask(sstore('dvf_mask') === '1');
   await tLoad();
   clearInterval(tTimer); tTimer = setInterval(tLoad, 20000);
 }
@@ -722,52 +850,144 @@ function tRender() {
   const d = tData;
   $('#togUpload').classList.toggle('on', d.upload_open);
   $('#togPublic').classList.toggle('on', d.public_view);
-  $('#needSel').value = String(d.need);
+  $('#goalV').textContent = d.goal; $('#maxV').textContent = d.max; $('#needV').textContent = d.need;
   // 요청
   const reqs = $('#reqList'); reqs.innerHTML = '';
   let n = 0;
   d.students.forEach(s => {
     if (s.pending_dev) { n++; reqs.append(el('div', { class: 'req' },
-      el('div', { class: 'w', text: '📱 ' + s.sid + ' (' + s.nick + ') — 다른 기기에서 입장 요청' }),
+      el('div', { class: 'w', text: '📱 ' + (tMask ? s.cls + '반' : s.sid) + ' (' + s.nick + ') — 다른 기기에서 입장 요청' }),
       el('button', { class: 'btn small okc', text: '승인', onclick: () => tAct('dvf_t_device', { p_sid: s.sid, p_yes: true }) }),
       el('button', { class: 'btn small sub', text: '거절', onclick: () => tAct('dvf_t_device', { p_sid: s.sid, p_yes: false }) }))); }
     if (s.pending_nick) { n++; reqs.append(el('div', { class: 'req' },
-      el('div', { class: 'w' }, '✏️ ' + s.sid + ' 닉네임 변경: ', el('span', { text: s.nick }), ' → ', el('b', { text: s.pending_nick })),
+      el('div', { class: 'w' }, '✏️ ' + (tMask ? s.cls + '반' : s.sid) + ' 닉네임 변경: ', el('span', { text: s.nick }), ' → ', el('b', { text: s.pending_nick })),
       el('button', { class: 'btn small okc', text: '승인', onclick: () => tAct('dvf_t_nick', { p_sid: s.sid, p_yes: true }) }),
       el('button', { class: 'btn small sub', text: '거절', onclick: () => tAct('dvf_t_nick', { p_sid: s.sid, p_yes: false }) }))); }
   });
   $('#reqN').textContent = n ? '(' + n + ')' : '';
   if (!n) reqs.append(el('div', { class: 'hint', text: '기다리는 요청이 없어요.' }));
-  // 반 선택
-  const sel = $('#tCls'); const keep = tCls; sel.innerHTML = '';
+  // 반 선택 (진행표·사례 모아 보기 두 곳이 같은 반을 보여 줌)
   const clsList = [...new Set(d.students.map(s => s.grade * 100 + s.cls))].sort((a, b) => a - b);
-  sel.append(el('option', { value: 0, text: '모든 반' }));
-  clsList.forEach(k => { const o = el('option', { value: k, text: Math.floor(k / 100) + '학년 ' + (k % 100) + '반' }); if (k === keep) o.selected = true; sel.append(o); });
+  ['#tCls', '#tCls2'].forEach(id => {
+    const sel = $(id); sel.innerHTML = '';
+    sel.append(el('option', { value: 0, text: '모든 반' }));
+    clsList.forEach(k => { const o = el('option', { value: k, text: Math.floor(k / 100) + '학년 ' + (k % 100) + '반' }); if (k === tCls) o.selected = true; sel.append(o); });
+  });
   // 진행표
   const need = d.need;
   const studs = d.students.filter(s => !tCls || s.grade * 100 + s.cls === tCls);
-  const done3 = studs.filter(s => s.count >= 3).length;
+  const goal = d.goal;
+  const done3 = studs.filter(s => s.count >= goal).length;
   $('#tSum').innerHTML = '';
-  $('#tSum').append(el('div', { text: '입장 ' + studs.length + '명' }), el('div', { text: '3개 이상 완료 ' + done3 + '명' }),
+  $('#tSum').append(el('div', { text: '입장 ' + studs.length + '명' }), el('div', { text: goal + '개 이상 완료 ' + done3 + '명' }),
     el('div', { text: '아직 ' + (studs.length - done3) + '명' }), el('div', { text: '담벼락 열린 학생 ' + studs.filter(s => s.count >= need).length + '명' }));
   const tb = $('#tBody'); tb.innerHTML = '';
   studs.forEach(s => tb.append(el('tr', {},
-    el('td', { text: s.sid }), el('td', { text: s.nick }),
+    el('td', { class: 'sidc', text: s.sid }), el('td', { text: (tMask ? s.cls + '반 · ' : '') + s.nick }),
     el('td', { text: s.count + '개' }),
-    el('td', { class: s.count >= 3 ? 'yes' : 'nope', text: s.count >= 3 ? '✔ 완료' : '✗' }),
+    el('td', { class: s.count >= goal ? 'yes' : 'nope', text: s.count >= goal ? '✔ 완료' : '✗ ' + (goal - s.count) + '개 남음' }),
     el('td', { text: ago(s.last) }),
-    el('td', {}, el('div', { class: 'trow' },
+    el('td', { class: 'tact' }, el('div', { class: 'trow' },
       el('button', { class: 'btn small sub', text: '닉네임 바꾸기', onclick: () => tSetNick(s) }),
       el('button', { class: 'btn small sub', text: '기록 지우기', onclick: () => modal('학생 기록 지우기', [el('p', { text: s.sid + ' (' + s.nick + ')의 입장 기록과 올린 사례를 모두 지울까요? 학생은 처음부터 다시 입장해요.' })],
         [{ text: '취소', cls: 'sub' }, { text: '지우기', cls: 'danger', fn: () => { tAct('dvf_t_student_del', { p_sid: s.sid }); } }]) }))))));
   if (!studs.length) tb.append(el('tr', {}, el('td', { colspan: 6, class: 'hint', text: '아직 입장한 학생이 없어요.' })));
   // 사례
+  const inCls = d.posts.filter(p => (!tCls || p.grade * 100 + p.cls === tCls) && !(tMask && p.hidden));
+  const fc = $('#tForce'); fc.innerHTML = '';
+  ['전체', ...FORCES].forEach(f => fc.append(el('button', { 'data-f': f, class: tForce === f ? 'on' : '',
+    text: f + ' ' + (f === '전체' ? inCls.length : inCls.filter(p => p.forces.includes(f)).length),
+    onclick: () => { tForce = f; tRender(); } })));
   const pb = $('#tPosts'); pb.innerHTML = '';
-  const posts = d.posts.filter(p => !tCls || p.grade * 100 + p.cls === tCls);
+  const posts = tForce === '전체' ? inCls : inCls.filter(p => p.forces.includes(tForce));
   if (!posts.length) pb.append(el('div', { class: 'empty', text: '올라온 사례가 없어요.' }));
-  else { const cards = el('div', { class: 'cards' }); posts.forEach(p => cards.append(postCard(p, { showAi: true, teacher: true, sid: true }))); pb.append(cards); }
+  else { const cards = el('div', { class: 'cards' }); posts.forEach(p => cards.append(postCard(p, { showAi: true, teacher: !tMask, sid: !tMask }))); pb.append(cards); }
 }
 $('#tCls').onchange = e => { tCls = +e.target.value; tRender(); };
+$('#tCls2').onchange = e => { tCls = +e.target.value; tRender(); };
+$('#togMask').onclick = () => { setMask(!tMask); tRender(); };
+function setMask(v) { tMask = v; sstore('dvf_mask', v ? '1' : null); document.body.classList.toggle('mask', v); $('#togMask').classList.toggle('on', v); }
+
+/* ---------- 수업용 큰 화면 (포스트잇, 학번 없음, 저절로 새로고침 안 함) ---------- */
+const EMO = { '기린': '🦒', '펭귄': '🐧', '고양이': '🐱', '강아지': '🐶', '수달': '🦦', '다람쥐': '🐿️', '토끼': '🐰', '여우': '🦊',
+  '사자': '🦁', '호랑이': '🐯', '돌고래': '🐬', '고래': '🐳', '판다': '🐼', '독수리': '🦅', '거북이': '🐢', '햄스터': '🐹',
+  '사슴': '🦌', '알파카': '🦙', '해달': '🦦', '앵무새': '🦜', '참새': '🐦', '치타': '🐆', '표범': '🐆', '물개': '🦭', '오리': '🦆',
+  '두루미': '🕊️', '고슴도치': '🦔' };
+const EMO_ETC = ['🌟', '🍀', '🎈', '🌈', '🔭', '🧪', '🚀', '🌻'];
+const SH_FORCES = ['전체', ...FORCES];
+let sh = { posts: [], cls: 0, f: '전체', fs: 1 };
+try { sh.fs = Number(localStorage.getItem('dvf_fs')) || 1; } catch (e) {}
+function hashN(s) { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return h; }
+function avatar(nick) {
+  const k = Object.keys(EMO).filter(a => String(nick).includes(a)).sort((a, b) => b.length - a.length)[0];
+  return k ? EMO[k] : EMO_ETC[hashN(nick) % EMO_ETC.length];
+}
+function openShow() {
+  sh.posts = (tData.posts || []).filter(p => !p.hidden);   // 숨긴 사례는 안 보여요
+  sh.cls = tCls; sh.f = tForce;
+  $('#show').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  try { const de = document.documentElement; if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); } catch (e) {}
+  renderShow();
+}
+function closeShow() {
+  $('#show').classList.add('hidden'); document.body.style.overflow = '';
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+}
+async function reloadShow() {
+  await tLoad();
+  if (tData) sh.posts = tData.posts.filter(p => !p.hidden);
+  renderShow();
+  const t = $('#shToast'); t.textContent = '새로 올라온 사례를 불러왔어요.'; t.classList.remove('hidden');
+  clearTimeout(reloadShow.tm); reloadShow.tm = setTimeout(() => t.classList.add('hidden'), 1800);
+}
+function renderShow() {
+  const S = $('#show'); S.style.setProperty('--fs', sh.fs);
+  // 반 고르기
+  const keys = [...new Set(sh.posts.map(p => p.grade * 100 + p.cls))].sort((a, b) => a - b);
+  const sel = $('#shCls'); sel.innerHTML = '';
+  sel.append(el('option', { value: 0, text: '모든 반' }));
+  keys.forEach(k => { const o = el('option', { value: k, text: (k % 100) + '반' }); if (k === sh.cls) o.selected = true; sel.append(o); });
+  const list = sh.posts.filter(p => !sh.cls || p.grade * 100 + p.cls === sh.cls);
+  // 힘 탭
+  const tabs = $('#shTabs'); tabs.innerHTML = '';
+  SH_FORCES.forEach(f => tabs.append(el('button', { 'data-f': f, class: sh.f === f ? 'on' : '',
+    text: f + ' ' + (f === '전체' ? list.length : list.filter(p => p.forces.includes(f)).length),
+    onclick: () => { sh.f = f; renderShow(); } })));
+  const shown = sh.f === '전체' ? list : list.filter(p => p.forces.includes(sh.f));
+  // 머리띠
+  const head = $('#shHead'); head.innerHTML = ''; head.className = 'shHead ' + (sh.f === '전체' ? 'all' : 'bg-' + sh.f);
+  head.append(el('h2', { text: (sh.cls ? (sh.cls % 100) + '반 ' : '') + (sh.f === '전체' ? '모든 힘' : sh.f) }),
+    el('span', { text: sh.f === '전체' ? '중력 · 탄성력 · 마찰력 · 부력을 이용한 기구와 장치' : FDEF[sh.f] }),
+    el('b', { text: shown.length + '개' }));
+  // 포스트잇
+  const board = $('#shBoard'); board.innerHTML = '';
+  if (!shown.length) { board.append(el('div', { class: 'shEmpty', text: '아직 올라온 사례가 없어요 📝' })); return; }
+  shown.slice().sort((a, b) => a.id - b.id).forEach(p => {
+    const h = hashN(p.id + ':' + p.title);
+    const note = el('div', { class: 'note c' + (h % 6), style: '--rot:' + ((h % 7) - 3) * 0.7 + 'deg;--tape:' + ((h % 5) - 2) * 2 + 'deg' },
+      el('div', { class: 'who' }, el('span', { class: 'ava', text: avatar(p.nick) }), el('span', { text: p.cls + '반 · ' + p.nick })),
+      el('h4', { text: p.title }),
+      el('div', { class: 'chips' }, p.forces.map(f => el('span', { class: 'chip ' + f, text: f }))),
+      el('p', { text: p.body }));
+    board.append(note);
+  });
+}
+$('#showBtn').onclick = openShow;
+$('#shClose').onclick = closeShow;
+$('#shReload').onclick = reloadShow;
+$('#shCls').onchange = e => { sh.cls = +e.target.value; renderShow(); };
+const shMove = d => { const i = SH_FORCES.indexOf(sh.f); sh.f = SH_FORCES[(i + d + SH_FORCES.length) % SH_FORCES.length]; renderShow(); $('#show').scrollTop = 0; };
+$('#shPrev').onclick = () => shMove(-1);
+$('#shNext').onclick = () => shMove(1);
+const shZoom = d => { sh.fs = Math.max(0.7, Math.min(1.8, Math.round((sh.fs + d) * 10) / 10)); try { localStorage.setItem('dvf_fs', sh.fs); } catch (e) {} renderShow(); };
+$('#shSmall').onclick = () => shZoom(-0.1);
+$('#shBig').onclick = () => shZoom(0.1);
+document.addEventListener('keydown', e => {
+  if ($('#show').classList.contains('hidden')) return;
+  if (e.key === 'Escape') closeShow();
+  else if (e.key === 'ArrowRight') shMove(1);
+  else if (e.key === 'ArrowLeft') shMove(-1);
+});
 async function tAct(fn, args) {
   try {
     const r = await rpc(fn, Object.assign({ p_tok: sstore(TKEY) }, args));
@@ -785,7 +1005,14 @@ function tSetNick(s) {
 }
 $('#togUpload').onclick = () => tAct('dvf_t_set', { p_key: 'upload_open', p_val: String(!tData.upload_open) });
 $('#togPublic').onclick = () => tAct('dvf_t_set', { p_key: 'public_view', p_val: String(!tData.public_view) });
-$('#needSel').onchange = e => tAct('dvf_t_set', { p_key: 'need', p_val: e.target.value });
+// 개수 바꾸기 (−/+). 목표를 최대보다 올리면 최대도 같이, 최대를 목표보다 내리면 목표도 같이 바뀌어요.
+$$('.stepper').forEach(st => st.querySelectorAll('button').forEach(b => b.onclick = () => {
+  if (!tData) return;
+  const key = st.dataset.key, v = Math.max(1, Math.min(20, tData[key] + Number(b.dataset.d)));
+  if (v === tData[key]) return;
+  tData[key] = v; $('#' + key + 'V').textContent = v;          // 화면에 먼저 보여 주고
+  tAct('dvf_t_set', { p_key: key, p_val: String(v) });        // 서버에 저장
+}));
 $('#tRefresh').onclick = tLoad;
 $('#tExit').onclick = () => leaveTeacher(true);
 $('#tLogout').onclick = async () => { try { await rpc('dvf_t_logout', { p_tok: sstore(TKEY) }); } catch (e) {} sstore(TKEY, null); leaveTeacher(); };
