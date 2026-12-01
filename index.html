@@ -526,6 +526,7 @@ async function boot() {
   if (auth && auth.sid && auth.token) {
     try {
       const w = await rpc('dvf_check_wait', { p_sid: auth.sid, p_token: auth.token });
+      if (w.ok && w.status === 'moved') { auth.sid = w.sid; store(AKEY, auth); await loadMe(); show('scMain'); return; }
       if (w.ok && w.status === 'in') { await loadMe(); show('scMain'); return; }
       if (w.ok && w.status === 'wait') { show('scWait'); return; }
       store(AKEY, null); auth = null;
@@ -569,6 +570,7 @@ async function doJoin(sid, nick) {
 $('#waitCheck').onclick = async () => {
   try {
     const w = await rpc('dvf_check_wait', { p_sid: auth.sid, p_token: auth.token });
+    if (w.status === 'moved') { auth.sid = w.sid; store(AKEY, auth); await loadMe(); show('scMain'); return; }
     if (w.status === 'in') { await loadMe(); show('scMain'); return; }
     if (w.status === 'wait') return setMsg($('#waitMsg'), 'info', '아직 승인되지 않았어요. 선생님께 말씀드려 주세요.');
     store(AKEY, null); auth = null;
@@ -579,8 +581,15 @@ $('#waitCheck').onclick = async () => {
 
 /* ---------- 학생 화면 ---------- */
 async function loadMe() {
-  const r = await rpc('dvf_me', { p_sid: auth.sid, p_token: auth.token });
-  if (!r.ok) { store(AKEY, null); auth = null; await showJoin(); throw new Error('auth'); }
+  let r = await rpc('dvf_me', { p_sid: auth.sid, p_token: auth.token });
+  if (!r.ok) {
+    // 선생님이 학번을 고쳐 줬으면 새 학번으로 이어서 (다시 입장할 필요 없음)
+    try {
+      const w = await rpc('dvf_check_wait', { p_sid: auth.sid, p_token: auth.token });
+      if (w.ok && w.status === 'moved') { auth.sid = w.sid; store(AKEY, auth); r = await rpc('dvf_me', { p_sid: auth.sid, p_token: auth.token }); }
+    } catch (e) {}
+  }
+  if (!r.ok) { store(AKEY, null); auth = null; me = null; await showJoin(); throw new Error('auth'); }
   me = r; renderMe();
 }
 function renderMe() {
@@ -888,6 +897,7 @@ function tRender() {
     el('td', { class: s.count >= goal ? 'yes' : 'nope', text: s.count >= goal ? '✔ 완료' : '✗ ' + (goal - s.count) + '개 남음' }),
     el('td', { text: ago(s.last) }),
     el('td', { class: 'tact' }, el('div', { class: 'trow' },
+      el('button', { class: 'btn small sub', text: '학번 바꾸기', onclick: () => tChangeSid(s) }),
       el('button', { class: 'btn small sub', text: '닉네임 바꾸기', onclick: () => tSetNick(s) }),
       el('button', { class: 'btn small sub', text: '기록 지우기', onclick: () => modal('학생 기록 지우기', [el('p', { text: s.sid + ' (' + s.nick + ')의 입장 기록과 올린 사례를 모두 지울까요? 학생은 처음부터 다시 입장해요.' })],
         [{ text: '취소', cls: 'sub' }, { text: '지우기', cls: 'danger', fn: () => { tAct('dvf_t_student_del', { p_sid: s.sid }); } }]) }))))));
@@ -997,6 +1007,44 @@ async function tAct(fn, args) {
   await tLoad();
 }
 function tPost(id, act) { tAct('dvf_t_post', { p_id: id, p_act: act }); }
+// 학번 바꾸기 — 학생이 학번(반·번호)을 잘못 쳐서 들어온 경우. 올린 사례도 함께 옮겨지고, 학생 기기는 새 학번으로 저절로 이어져요.
+function sidLabel(v) { return /^[1-3]\d{4}$/.test(v) ? v[0] + '학년 ' + (+v.slice(1, 3)) + '반 ' + (+v.slice(3)) + '번' : '학번 5자리를 써 주세요'; }
+function tChangeSid(s) {
+  const inp = el('input', { class: 't', inputmode: 'numeric', maxlength: 5, value: s.sid, autocomplete: 'off' });
+  const lab = el('div', { class: 'hint', style: 'font-size:1.05rem;font-weight:800;margin-top:6px', text: '→ ' + sidLabel(s.sid) });
+  const m = el('div');
+  inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 5); lab.textContent = '→ ' + sidLabel(inp.value); });
+  const go = async swap => {
+    const v = inp.value;
+    if (!/^[1-3]\d{4}$/.test(v)) { setMsg(m, 'no', '학번 5자리를 정확히 써 주세요. (예: 10612)'); return; }
+    if (v === s.sid) { closeModal(); return; }
+    try {
+      const r = await rpc('dvf_t_change_sid', { p_tok: sstore(TKEY), p_old: s.sid, p_new: v, p_swap: !!swap });
+      if (r.ok) {
+        closeModal(); await tLoad();
+        modal('학번을 바꿨어요', [el('p', { text: s.nick + ': ' + s.sid + ' → ' + v + (r.swapped ? ' (두 학생의 학번을 서로 바꿨어요)' : '') }),
+          el('p', { class: 'hint', text: '올린 사례도 함께 옮겨졌어요. 학생 기기는 15초 안에 새 학번으로 저절로 이어져요 (다시 입장할 필요 없음).' })], [{ text: '확인' }]);
+        return;
+      }
+      if (r.err === 'taken') {
+        closeModal();
+        modal('이미 입장한 학번이에요', [
+          el('p', {}, v + ' 학번으로 이미 ', el('b', { text: r.nick }), ' 학생이 들어와 있어요.'),
+          el('p', { class: 'hint', text: '두 학생이 서로 학번을 바꿔 쳤다면 "서로 바꾸기"를 누르세요. 아니면 취소하고 그 학생 기록을 먼저 확인하세요.' })],
+          [{ text: '취소', cls: 'sub' }, { text: '서로 바꾸기', fn: () => { inp.value = v; go(true); } }]);
+        return;
+      }
+      const msg = r.err === 'nick' ? '옮겨 갈 반에 같은 닉네임(' + r.nick + ')이 있어요. 닉네임을 먼저 바꿔 주세요.'
+        : r.err === 'sid' ? '학번을 다시 확인해 주세요. (반 1~15, 번호 1~45)'
+        : r.err === 'auth' ? '교사 모드가 끝났어요. 다시 들어와 주세요.' : '바꾸지 못했어요. 새로고침 후 다시 해 주세요.';
+      if (swap) modal('바꾸지 못했어요', [el('p', { text: msg })], [{ text: '확인' }]); else setMsg(m, 'no', msg);
+    } catch (e) { if (swap) modal('바꾸지 못했어요', [el('p', { text: '연결이 잘 안 돼요. 다시 해 주세요.' })], [{ text: '확인' }]); else setMsg(m, 'no', '연결이 잘 안 돼요. 다시 눌러 주세요.'); }
+  };
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(false); });
+  modal('학번 바꾸기 — ' + s.nick, [el('p', { text: '지금: ' + s.sid + ' (' + sidLabel(s.sid) + ')' }), inp, lab, m],
+    [{ text: '취소', cls: 'sub' }, { text: '바꾸기', fn: () => { go(false); return false; } }]);
+  setTimeout(() => { inp.focus(); inp.select(); }, 50);
+}
 function tSetNick(s) {
   const inp = el('input', { class: 't', maxlength: 12, value: '' });
   modal(s.sid + ' 닉네임 바꾸기', [el('p', { text: '지금: ' + s.nick }), el('div', { class: 'nickrow' }, inp,
